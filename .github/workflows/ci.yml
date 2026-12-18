@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Weekly: catch Mojo nightly changes that break the skills' examples.
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  validate:
+    name: Validate skills (Agent Skills spec)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/validate_skills.py
+
+  cpu-examples:
+    name: CPU examples (Mojo nightly)
+    runs-on: ubuntu-latest
+    needs: validate
+    steps:
+      - uses: actions/checkout@v7
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          cache: true
+      - run: pixi run mojo --version
+      - run: pixi run test-cpu
+      - name: Legacy-syntax scan of all custom skills
+        run: python3 skills/mojo-code-migration/scripts/check_legacy_mojo.py skills

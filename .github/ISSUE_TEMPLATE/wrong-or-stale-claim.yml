@@ -1,0 +1,32 @@
+name: Wrong or stale claim
+description: A skill states something that is false or no longer true for current Mojo/MAX.
+labels: [accuracy]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Skill and file
+      placeholder: skills/mojo-cpu-optimization/references/simd-and-vectorize.md
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: The claim
+      description: Quote the sentence or code.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Compiler output, a doc link, or a source path that contradicts it.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Mojo version
+      placeholder: output of `mojo --version`
+    validations:
+      required: true

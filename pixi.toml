@@ -1,0 +1,19 @@
+# Test environment for BlueMojoSkill examples. Not needed to *use* the skills.
+[workspace]
+name = "bluemojoskill"
+channels = ["https://conda.modular.com/max-nightly/", "conda-forge"]
+platforms = ["linux-64", "linux-aarch64", "osx-arm64"]
+
+[dependencies]
+# `max` provides max.gpu and the `layout` package used by GPU examples.
+mojo = ">=1.4.0.dev2026121718,<2"
+max = ">=27.1.0.dev2026121718,<28"
+python = ">=3.10"
+numpy = "*"
+
+[tasks]
+validate = "python3 scripts/validate_skills.py"
+test-examples = "bash scripts/test_examples.sh"
+test-cpu = { cmd = "bash scripts/test_examples.sh", env = { GPU_EXAMPLES = "0" } }
+test-interop = "bash skills/mojo-rust-interop/scripts/build.sh all"
+sync-upstream = "bash scripts/sync_upstream.sh"

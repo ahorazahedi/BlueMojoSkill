@@ -1,0 +1,16 @@
+BlueMojoSkill
+Copyright 2026 The BlueMojoSkill contributors
+
+This product includes software developed by Modular Inc.
+(https://github.com/modular/skills), located in upstream/modular-skills/,
+licensed under the Apache License v2.0 with LLVM Exceptions. See
+upstream/modular-skills/LICENSE. Those files are vendored unmodified; the
+pinned commit is recorded in upstream/modular-skills/UPSTREAM_COMMIT.
+
+Mojo, MAX and Modular are trademarks of Modular Inc. BlueMojoSkill is a
+community project and is not affiliated with or endorsed by Modular Inc.
+
+Code fragments in skills/ that are derived from the Modular open-source
+repository (https://github.com/modular/modular, Apache License v2.0 with LLVM
+Exceptions) are identified in the Sources section of the file that contains
+them.

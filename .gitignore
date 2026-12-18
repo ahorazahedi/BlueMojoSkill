@@ -1,0 +1,18 @@
+# Local research clones and toolchains (not part of the release)
+.research/
+.toolchain/
+.pixi/
+# Build outputs
+__mojocache__/
+*.mojopkg
+*.mojoc
+target/
+build/
+*.so
+*.dylib
+*.o
+*.a
+*.ncu-rep
+*.nsys-rep
+*.sqlite
+__pycache__/

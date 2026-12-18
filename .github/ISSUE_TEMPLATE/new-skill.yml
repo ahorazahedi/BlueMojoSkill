@@ -1,0 +1,21 @@
+name: Propose a skill or topic
+description: A gap an agent keeps getting wrong in Mojo.
+labels: [proposal]
+body:
+  - type: textarea
+    id: gap
+    attributes:
+      label: What do agents get wrong today?
+      description: A prompt and the incorrect code or advice they produce.
+    validations:
+      required: true
+  - type: textarea
+    id: owner
+    attributes:
+      label: Where should it live?
+      description: An existing skill (see REGISTRY.md) or a new one, and why.
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Docs, source paths, or papers that establish the correct answer.
